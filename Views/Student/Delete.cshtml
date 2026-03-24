@@ -1,0 +1,28 @@
+﻿@model AdvancedRelationship.ViewModels.SchoolVM.StudentDetailsVM
+
+@{
+    var departments = ViewData["Departments"] as IEnumerable<AdvancedRelationship.ViewModels.SchoolVM.DepartmentListVM>;
+}
+
+<form method="post" asp-action="Delete">
+    <input asp-for="Id" type="hidden" />
+
+    <div>
+        <label asp-for="FirstName">First Name:</label>
+        <span>@Model.FirstName</span>
+    </div>
+
+    <div>
+        <label asp-for="LastName">Last Name:</label>
+        <span>@Model.LastName</span>
+    </div>
+
+    <div>
+        <label asp-for="DepartmentName">Department:</label>
+        <span>@Model.DepartmentName</span>
+    </div>
+
+    <br />
+    <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary btn-sm">Cancel</a>
+</form>

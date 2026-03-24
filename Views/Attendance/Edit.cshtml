@@ -1,0 +1,19 @@
+﻿@model AdvancedRelationship.ViewModels.SchoolVM.AttendanceEditVM
+
+<form method="post" asp-action="Edit">
+    <input asp-for="StudentId" type="hidden" />
+
+    <label asp-for="Date">Date</label>
+    <input asp-for="Date" class="form-control" />
+
+    <label asp-for="Status">Status</label>
+    <select asp-for="Status" class="form-select">
+        <option value="">--Select Status--</option>
+        <option value="Present">Present </option>
+        <option value="Absent">Absent </option>
+    </select>
+
+    <br />
+    <button class="btn btn-success btn-sm" type="submit">Save</button>
+    <a asp-action="Index" class="btn btn-secondary btn-sm" asp-route-studentId="@Model.StudentId">Cancel</a>
+</form>

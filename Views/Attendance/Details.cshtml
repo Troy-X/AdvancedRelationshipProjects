@@ -1,0 +1,32 @@
+﻿@model AdvancedRelationship.ViewModels.SchoolVM.AttendanceDetailsVM
+
+<input asp-for="Id" type="hidden" />
+
+<input asp-for="StudentId" type="hidden" />
+
+
+
+<h5>Student Informations</h5>
+<div>
+    <label asp-for="StudentLastName">Last Name:</label>
+    <span>@Model.StudentLastName</span>
+</div>
+
+<div>
+    <label asp-for="StudentFirstName">First Name:</label>
+    <span>@Model.StudentFirstName</span>
+</div>
+
+<div>
+    <label asp-for="Date">Date:</label>
+    <span>@Model.Date</span>
+</div>
+
+<div>
+    <label asp-for="status">Status:</label>
+    <span>@Model.status</span>
+</div>
+
+<br />
+<a asp-action="Edit" class="btn btn-warning btn-sm" asp-route-id="@Model.Id">Update</a>
+<a asp-action="Index" class="btn btn-secondary btn-sm" asp-route-studentId="@Model.StudentId">Cancel</a>

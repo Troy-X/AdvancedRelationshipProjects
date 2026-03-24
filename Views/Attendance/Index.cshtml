@@ -1,0 +1,30 @@
+﻿@model IEnumerable<AdvancedRelationship.ViewModels.SchoolVM.AttendanceListVM>
+
+@{
+    var studentId = ViewData["StudentId"];
+}
+
+<table class="table table-dark table-bordered table-hover">
+    <tr>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach(var a in Model)
+    {
+        <tr>
+            <td>@a.Date</td>
+            <td>@a.status</td>
+            <td>
+                <a asp-action="Edit" class="btn btn-warning btn-sm" asp-route-id="@a.Id">Edit</a>
+                <a asp-action="Details" class="btn btn-primary btn-sm" asp-route-id="@a.Id">Details</a>
+                <a asp-action="Delete" class="btn btn-danger btn-sm" asp-route-id="@a.Id">Delete</a>
+
+            </td>
+
+        </tr>
+    }
+</table>
+
+<a asp-action="Create" asp-route-studentId="@studentId" class="btn btn-primary btn-sm">Add Attendance</a>

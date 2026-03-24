@@ -1,0 +1,25 @@
+﻿@model AdvancedRelationship.ViewModels.SchoolVM.StudentDetailsVM
+
+@{
+    var department = ViewData["Departments"] as IEnumerable<AdvancedRelationship.ViewModels.SchoolVM.DepartmentListVM>;
+}
+
+<input asp-for="Id" type="hidden" />
+
+<div>
+    <label asp-for="FirstName">First Name:</label>
+    <span>@Model.FirstName</span>
+</div>
+
+<div>
+    <label asp-for="LastName">Last Name:</label>
+    <span>@Model.LastName</span>
+</div>
+
+<div>
+    <label asp-for="DepartmentName">Department:</label>
+    <span>@Model.DepartmentName</span>
+</div>
+
+<a asp-action="Edit" class="btn btn-primary btn-sm" asp-route-id="@Model.Id">Edit</a>
+<a asp-action="Index" class="btn btn-secondary btn-sm">Cancel</a>
